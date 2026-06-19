@@ -12,23 +12,22 @@ jobs:
     environment: testing
     runs-on: ubuntu-latest
     # container: node:24
-    container:
-      image: node:24
+    # container:
+    #   image: node:24
     # (env for the container, image itself)
     #   env:
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb
-      # MONGODB_CLUSTER_ADDRESS: cluster0.ntrwp.mongodb.net
-      # ONLY IF IT RUNS INSIDE A CONTAINER
-      MONGODB_CLUSTER_ADDRESS: mongodb
+      # IF THE JOB IS NOT ISNIDE A CONTAINER
+      MONGODB_CLUSTER_ADDRESS: 127.0.0.1:27017
       MONGODB_USERNAME: root
       MONGODB_PASSWORD: example
       PORT: 8080
-      # ADDED SERVICE
-      # WORKS WITH AND WITHOUT CONTAINERS (but runs itself inside containers)
     services:
       mongodb:
         image: mongo
+        ports:
+          - 27017:27017
         env:
           # should not be complex. Runs only when a workflow runs, and so can not be used by anybody else. So not a problem to expose
           MONGO_INITDB_ROOT_USERNAME: root
